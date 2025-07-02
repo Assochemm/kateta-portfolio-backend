@@ -1,0 +1,5 @@
+# backend/.gitignore
+.env
+logs/contact.log
+__pycache__/
+*.pyc

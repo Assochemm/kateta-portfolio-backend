@@ -1,0 +1,15 @@
+
+__pycache__/
+.env/
+env/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore environment vars
+.env
+
+# Ignore logs
+logs/*.log
+*.txt
