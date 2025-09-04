@@ -56,17 +56,154 @@ def send_email(data):
     # HTML layout
     html_body = f"""
     <html>
-    <body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
-        <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 20px; border-radius: 10px; border: 1px solid #e0e0e0;">
-            <h2 style="color: #009688;">💬 Portfolio Contact Message</h2>
-            <hr>
-            <p><strong>Name:</strong> {data['fullname']}</p>
-            <p><strong>Email:</strong> {data['email']}</p>
-            <p><strong>Mobile:</strong> {data['mobile']}</p>
-            <p><strong>Subject:</strong> {data['subject']}</p>
-            <p><strong>Message:</strong><br>{data['message']}</p>
-            <hr>
-            <small>Received via KatetaTech Portfolio Site | {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</small>
+    <head>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+            body {{
+                font-family: 'Montserrat', Arial, sans-serif;
+                background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+                padding: 40px;
+            }}
+            .container {{
+                max-width: 600px;
+                margin: auto;
+                background: #fff;
+                border-radius: 18px;
+                box-shadow: 0 8px 32px rgba(44, 62, 80, 0.12);
+                border: 1px solid #e0e0e0;
+                padding: 32px 28px;
+                transition: box-shadow 0.3s, transform 0.3s;
+                animation: fadeIn 1.2s ease;
+            }}
+            .container:hover {{
+                box-shadow: 0 16px 48px rgba(44, 62, 80, 0.18);
+                transform: scale(1.03) rotate(-1deg);
+            }}
+            @keyframes fadeIn {{
+                from {{ opacity: 0; transform: translateY(40px); }}
+                to {{ opacity: 1; transform: translateY(0); }}
+            }}
+            .logo-bar {{
+                display: flex;
+                justify-content: center;
+                gap: 18px;
+                margin-bottom: 18px;
+                animation: logoFade 1.5s;
+            }}
+            .logo-img {{
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                transition: transform 0.4s, box-shadow 0.4s;
+                border: 2px solid #009688;
+                background: #e0f7fa;
+            }}
+            .logo-img:hover {{
+                transform: scale(1.18) rotate(8deg);
+                box-shadow: 0 6px 18px rgba(0,150,136,0.18);
+                border-color: #00796b;
+            }}
+            @keyframes logoFade {{
+                from {{ opacity: 0; transform: scale(0.7); }}
+                to {{ opacity: 1; transform: scale(1); }}
+            }}
+            h2 {{
+                color: #009688;
+                font-weight: 700;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+                text-align: center;
+                animation: slideIn 1s cubic-bezier(.68,-0.55,.27,1.55);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }}
+            .icon-animate {{
+                display: inline-block;
+                animation: iconBounce 1.2s infinite alternate;
+            }}
+            @keyframes iconBounce {{
+                from {{ transform: translateY(0); }}
+                to {{ transform: translateY(-8px); }}
+            }}
+            .info-row {{
+                margin: 18px 0;
+                padding: 12px 18px;
+                border-radius: 8px;
+                background: #f7f7f7;
+                transition: background 0.3s;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }}
+            .info-row:hover {{
+                background: #e0f7fa;
+            }}
+            .label {{
+                color: #37474f;
+                font-weight: 600;
+                margin-right: 8px;
+                transition: color 0.3s;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }}
+            .value {{
+                color: #009688;
+                font-weight: 500;
+                transition: color 0.3s;
+            }}
+            .message-box {{
+                background: #e0f2f1;
+                border-left: 4px solid #009688;
+                padding: 16px;
+                border-radius: 8px;
+                margin-top: 10px;
+                font-size: 1.08em;
+                transition: background 0.3s, border-color 0.3s;
+                position: relative;
+            }}
+            .message-box:hover {{
+                background: #b2dfdb;
+                border-color: #00796b;
+            }}
+            .msg-icon {{
+                position: absolute;
+                top: -18px;
+                right: 18px;
+                font-size: 1.5em;
+                color: #009688;
+                animation: iconBounce 1.2s infinite alternate;
+            }}
+            .footer {{
+                text-align: center;
+                color: #888;
+                font-size: 0.95em;
+                margin-top: 28px;
+                letter-spacing: 0.5px;
+                animation: fadeIn 2s;
+            }}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="logo-bar">
+                <img src="cid:logo1" class="logo-img" alt="Logo 1" />
+                <img src="cid:logo2" class="logo-img" alt="Logo 2" />
+                <img src="cid:logo3" class="logo-img" alt="Logo 3" />
+                <img src="cid:logo4" class="logo-img" alt="Logo 4" />
+            </div>
+            <h2><span class="icon-animate">💬</span> Portfolio Contact Message <span class="icon-animate">📨</span></h2>
+            <hr style="border: none; border-top: 2px solid #009688; margin: 18px 0;">
+            <div class="info-row"><span class="label"><span>👤</span>Name:</span> <span class="value">{data['fullname']}</span></div>
+            <div class="info-row"><span class="label"><span>📧</span>Email:</span> <span class="value">{data['email']}</span></div>
+            <div class="info-row"><span class="label"><span>📱</span>Mobile:</span> <span class="value">{data['mobile']}</span></div>
+            <div class="info-row"><span class="label"><span>📌</span>Subject:</span> <span class="value">{data['subject']}</span></div>
+            <div class="message-box"><span class="msg-icon">💡</span><span class="label">💬 Message:</span><br>{data['message']}</div>
+            <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 24px 0 10px 0;">
+            <div class="footer">Received via KatetaTech Portfolio Site | {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</div>
         </div>
     </body>
     </html>
